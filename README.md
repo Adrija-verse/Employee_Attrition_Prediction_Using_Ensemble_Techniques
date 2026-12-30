@@ -1,236 +1,161 @@
-# Employee Attrition Using AdaBoost Classifier
+# Employee Attrition Prediction Using Ensemble Techniques
 
-### AdaBoost Classifier with SMOTE | Team Analytics Avengers
+### Comparative Ensemble Learning for Employee Attrition Prediction | Team Analytics Avengers
 
 ![Python](https://img.shields.io/badge/Python-3-blue?logo=python)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-Machine%20Learning-orange?logo=scikitlearn)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter)
-![Accuracy](https://img.shields.io/badge/Accuracy-87%25-brightgreen)
-![ROC-AUC](https://img.shields.io/badge/ROC--AUC-0.847-blue)
 
 ## Project Overview
 
-Employee turnover creates recruitment, onboarding and productivity costs while contributing to the loss of institutional knowledge. This project explores historical HR data to identify factors associated with employee attrition and develop a supervised binary classification model that supports proactive employee retention strategies.
+Employee attrition is a significant challenge for organizations, resulting in recruitment costs, onboarding expenses, reduced productivity, and loss of experienced employees. This project focuses on predicting employee attrition using historical HR data and machine learning techniques.
 
-The implemented solution uses **Adaptive Boosting (AdaBoost)** with **SMOTE (Synthetic Minority Over-sampling Technique)** to address class imbalance. It combines exploratory data analysis, feature engineering, model evaluation and business recommendations.
+The primary objective is to develop and evaluate ensemble-based classification models that can identify employees who are more likely to leave an organization. The project explores employee demographics, job-related attributes, compensation, work environment, and satisfaction levels to understand the factors associated with employee turnover.
 
-## Objectives
+## Project Notebooks
 
-- Identify patterns associated with employee attrition.
-- Predict whether an employee leaves or remains with the organization.
-- Address the imbalance between employees who leave and those who stay.
-- Evaluate performance using accuracy, precision, recall, F1-score and ROC-AUC.
-- Translate analytical findings into actionable HR recommendations.
+This repository contains two Jupyter notebooks, representing the initial project implementation and the subsequently revised implementation.
+
+### 1. Employee_Attrition_Prediction_Using_Ensemble_Technique.ipynb
+
+This notebook contains the **updated and comprehensive implementation of the project**, incorporating the required concepts and methodologies specified in the original problem statement.
+
+It includes:
+
+- Exploratory Data Analysis (EDA) and visualization.
+- Data preprocessing and feature engineering.
+- Handling categorical and numerical features.
+- Implementation of Gradient Boosting Classifier.
+- Implementation of Random Forest Classifier.
+- Implementation of AdaBoost Classifier.
+- Implementation of XGBoost Classifier.
+- Comparative evaluation of all four ensemble models.
+- Performance assessment using Accuracy, Precision, Recall, F1-Score, and ROC-AUC.
+- Feature importance analysis and interpretation.
+
+This notebook was developed and updated by the team following the additional instructions and requirements provided by our professor to ensure that the implementation comprehensively addresses the problem statement.
+
+### 2. Employee_Attrition_AdaBoost_Analytics_avengers.ipynb
+
+This notebook contains the **initial project implementation used to prepare the team presentation**.
+
+It represents the earlier approach adopted by our team, primarily focusing on the AdaBoost Classifier with SMOTE for handling class imbalance.
+
+The notebook includes the analysis, implementation, visualizations, model evaluation, and results that formed the basis of our original project presentation.
+
+**Note:** The original implementation and presentation were completed first. Subsequently, based on our professor's instructions, the team revised and extended the implementation in the new ensemble techniques notebook to fulfil all the requirements specified in the problem statement.
 
 ## Dataset
 
-The project uses the IBM HR Analytics Employee Attrition dataset, included as [`HR_Employee_Attrition.csv`](HR_Employee_Attrition.csv).
+The project uses the IBM HR Analytics Employee Attrition dataset, containing employee demographic, professional, financial, and satisfaction-related information.
 
 | Property | Value |
 |---|---:|
 | Employee records | 1,470 |
-| Original columns | 35 |
-| Numerical columns | 26 |
-| Categorical columns (including target) | 9 |
+| Original features | 35 |
+| Employees who stayed | 1,233 |
+| Employees who left | 237 |
 | Missing values | 0 |
-| Employees who stayed | 1,233 (83.9%) |
-| Employees who left | 237 (16.1%) |
-| Encoded model features | 51 |
 
-**Target variable:** `Attrition` — `Yes = 1` (left), `No = 0` (stayed).
+**Target Variable:** `Attrition` — Yes (1) indicates that an employee left the organization, while No (0) indicates that the employee remained.
 
-| Feature category | Example attributes |
-|---|---|
-| Demographics | Age, Gender, MaritalStatus, Education, EducationField |
-| Job profile | Department, JobRole, JobLevel, JobInvolvement |
-| Compensation | MonthlyIncome, DailyRate, HourlyRate, PercentSalaryHike, StockOptionLevel |
-| Satisfaction | JobSatisfaction, EnvironmentSatisfaction, RelationshipSatisfaction, WorkLifeBalance |
-| Experience and tenure | TotalWorkingYears, YearsAtCompany, YearsInCurrentRole, YearsSinceLastPromotion, YearsWithCurrManager |
-| Working conditions | OverTime, BusinessTravel, DistanceFromHome, TrainingTimesLastYear |
+The dataset includes attributes related to employee demographics, job roles, compensation, job satisfaction, work-life balance, professional experience, and working conditions.
 
 ## Technology Stack
 
 | Category | Tools |
 |---|---|
-| Programming | Python |
-| Data analysis | pandas, NumPy, SciPy |
-| Visualization | Matplotlib, Seaborn, Plotly |
-| Machine learning | scikit-learn |
-| Imbalance handling | imbalanced-learn (SMOTE) |
-| Environment | Jupyter Notebook / Google Colab |
+| Programming Language | Python |
+| Data Manipulation | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn |
+| Machine Learning | Scikit-learn |
+| Boosting Framework | XGBoost |
+| Development Environment | Jupyter Notebook / Google Colab |
 
-## Project Workflow
+## Ensemble Techniques
 
-```mermaid
-flowchart TD
-    A[HR Employee Dataset] --> B[Data Understanding and EDA]
-    B --> C[Remove Irrelevant Columns and Encode Target]
-    C --> D[Stratified 75:25 Train-Test Split]
-    D --> E[Fit Encoder on Training Data]
-    E --> F[SMOTE on Training Data Only]
-    F --> G[Train AdaBoost Classifier]
-    E --> H[Transform Untouched Test Data]
-    G --> I[Model Evaluation]
-    H --> I
-    I --> J[Feature Importance and HR Recommendations]
-```
+The updated implementation explores four ensemble learning algorithms:
 
-## Exploratory Data Analysis
+- **Gradient Boosting:** Sequentially builds decision trees to minimize prediction errors.
+- **Random Forest:** Combines predictions from multiple decision trees using ensemble learning.
+- **AdaBoost:** Improves classification performance by assigning greater importance to previously misclassified observations.
+- **XGBoost:** Uses an optimized gradient boosting framework with regularization and efficient tree construction.
 
-The notebook explores employee attributes through univariate, bivariate, multivariate and tenure-based analysis, using distribution plots, bar charts, scatter plots, correlation heatmaps and cumulative tenure distributions.
+## Model Evaluation
 
-### Key findings
+The models are evaluated using the following classification metrics:
 
-- **Class imbalance:** Only 16.1% of employees left; predicting everyone as staying would already yield approximately 84% accuracy.
-- **Overtime:** Attrition was approximately 30.5% among employees working overtime versus 10.4% among those who did not.
-- **Job role:** Sales Representatives recorded approximately 39.8% attrition.
-- **Early tenure:** Approximately 43% of employees who left had spent two years or less at the company.
-- **Compensation:** Lower monthly income was associated with higher attrition.
-- **Feature relationships:** Job level and monthly income had a correlation of approximately 0.95.
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+- ROC-AUC
 
-These are associations observed in the dataset, not established causal relationships.
+Since employee attrition is an imbalanced classification problem, particular attention is given to Recall and F1-Score to assess the models' ability to identify employees who actually leave the organization.
 
-## Data Preprocessing and Feature Engineering
+## Project Objectives
 
-1. Remove constant columns (`EmployeeCount`, `StandardHours`, `Over18`) and the unique identifier `EmployeeNumber`.
-2. Encode the target as binary values.
-3. Perform a stratified 75:25 split (`random_state=0`), producing 1,102 training and 368 testing records.
-4. One-hot encode the seven categorical predictors while retaining numerical and ordinal features. Fit preprocessing on training data only to avoid leakage.
-5. Apply SMOTE (`random_state=42`) only to the training set. Keep the test set unchanged.
-
-Feature scaling is not part of the reported tree-based AdaBoost preprocessing.
-
-### Class balancing
-
-| Class | Before SMOTE | After SMOTE |
-|---|---:|---:|
-| Stayed (0) | 924 | 924 |
-| Left (1) | 178 | 924 |
-| Total | 1,102 | 1,848 |
-
-SMOTE generates 746 synthetic minority-class training samples.
-
-## Model Architecture — AdaBoost
-
-AdaBoost is a sequential ensemble learning algorithm that combines weak learners into a stronger classifier. Subsequent learners place greater emphasis on previously misclassified observations.
-
-The reported baseline uses decision stumps (depth-one decision trees).
-
-```python
-from sklearn.ensemble import AdaBoostClassifier
-
-adaboost = AdaBoostClassifier(
-    n_estimators=200,
-    learning_rate=1.0,
-    random_state=1
-)
-adaboost.fit(X_train_resampled, y_train_resampled)
-```
-
-## Model Performance
-
-The following results are taken from the saved notebook outputs and project presentation, not from a new execution.
-
-| Metric | Result |
-|---|---:|
-| Accuracy | 87.23% |
-| Precision (attrition class) | 59.68% |
-| Recall (attrition class) | 62.71% |
-| F1-score (attrition class) | 61.16% |
-| ROC-AUC | 0.8467 |
-
-### Confusion matrix
-
-| Actual / Predicted | Stayed | Left |
-|---|---:|---:|
-| Stayed | 284 | 25 |
-| Left | 22 | 37 |
-
-The classifier identifies 37 of 59 actual leavers. Although overall accuracy is high, 22 leavers are missed, demonstrating why recall and F1-score matter for this imbalanced classification problem.
-
-## Feature Importance
-
-The presentation reports the following leading AdaBoost predictors:
-
-| Rank | Feature | Importance (approx.) |
-|---|---|---:|
-| 1 | MonthlyIncome | 0.104 |
-| 2 | YearsAtCompany | 0.058 |
-| 3 | JobInvolvement | 0.055 |
-| 4 | Age | 0.048 |
-| 5 | YearsWithCurrManager | 0.047 |
-
-Other important features include salary hikes, job satisfaction, overtime, environment satisfaction and frequent business travel. Feature importance indicates predictive contribution, not causation.
-
-## Business Recommendations
-
-- Strengthen onboarding and mentoring during the first two years of employment.
-- Review workload allocation and excessive overtime.
-- Evaluate compensation and career progression opportunities, particularly in entry-level roles.
-- Improve employee engagement, manager support and work-life balance.
-- Review travel requirements and offer flexibility where possible.
+- Analyze employee data to identify patterns associated with attrition.
+- Develop supervised binary classification models.
+- Implement and compare multiple ensemble learning techniques.
+- Evaluate model performance using appropriate classification metrics.
+- Understand the important factors associated with employee turnover.
+- Explore how predictive analytics can support employee retention strategies.
 
 ## Repository Structure
 
 ```text
-.
+Employee-Attrition-Prediction-Using-AdaBoost/
+│
+├── README.md
+├── employee_attrition.csv
+│
+├── Employee_Attrition_Prediction_Using_Ensemble_Technique.ipynb
+│
 ├── Employee_Attrition_AdaBoost_Analytics_avengers.ipynb
-├── HR_Employee_Attrition.csv
-├── presentation.pdf
-└── README.md
+│
+└── presentation.pdf
 ```
 
 ## Getting Started
 
-1. Download or clone this repository and open a terminal in the repository directory.
-2. Install the required libraries:
+### 1. Clone the repository
 
-   ```bash
-   pip install numpy pandas scipy matplotlib seaborn scikit-learn imbalanced-learn plotly jupyter
-   ```
-
-3. Launch Jupyter Notebook:
-
-   ```bash
-   jupyter notebook
-   ```
-
-4. Open [`Employee_Attrition_AdaBoost_Analytics_avengers.ipynb`](Employee_Attrition_AdaBoost_Analytics_avengers.ipynb). Keep the CSV in the same directory.
-
-### Reproducibility note
-
-The uploaded notebook contains saved results but has an incomplete preprocessing section: `preprocessor` is referenced before it is defined, and some encoding cells are duplicated or out of order. Before running the notebook from a fresh kernel, replace the encoding cells between the categorical/numerical column identification and SMOTE with the following block (keeping the original train/test split):
-
-```python
-preprocessor = ColumnTransformer([
-    ('cat', OneHotEncoder(handle_unknown='ignore', sparse_output=False), categorical_cols),
-    ('num', 'passthrough', numerical_cols)
-])
-X_train_encoded = preprocessor.fit_transform(X_train)
-X_test_encoded = preprocessor.transform(X_test)
-feature_names = preprocessor.get_feature_names_out()
+```bash
+git clone https://github.com/Adrija-verse/Employee-Attrition-Prediction-Using-AdaBoost.git
 ```
 
-Skip the Google Drive mounting cell when running locally. This suggested repair has not been executed end-to-end; results may vary with library versions and encoding details.
+### 2. Navigate to the project directory
 
-## Limitations and Responsible Use
+```bash
+cd Employee-Attrition-Prediction-Using-AdaBoost
+```
 
-- The model is evaluated on one held-out split; external validation is needed before real-world use.
-- SMOTE applied after one-hot encoding can create fractional categorical representations.
-- Demographic attributes may introduce fairness concerns. Audit performance across groups and assess whether such features should be excluded before deployment.
-- Predictions should support voluntary employee assistance and aggregate workplace improvements, not punitive or automated employment decisions.
+### 3. Install the required libraries
 
-## Future Enhancements
+```bash
+pip install numpy pandas matplotlib seaborn scikit-learn xgboost imbalanced-learn jupyter
+```
 
-- Benchmark GradientBoostingClassifier, RandomForestClassifier and XGBClassifier against AdaBoost, as proposed in the original problem statement.
-- Perform stratified cross-validation with preprocessing and resampling inside each training fold.
-- Compare SMOTE with SMOTENC and alternative imbalance-handling approaches.
-- Tune hyperparameters and classification thresholds to improve minority-class recall.
-- Explore SHAP-based explanations, fairness evaluation and an interactive HR analytics dashboard.
+### 4. Launch Jupyter Notebook
 
-## Project Presentation
+```bash
+jupyter notebook
+```
 
-View the [project presentation](presentation.pdf) for detailed visualizations, model results and business recommendations.
+### 5. Open the required notebook
+
+Open `Employee_Attrition_Prediction_Using_Ensemble_Technique.ipynb` for the updated implementation covering all the ensemble techniques specified in the problem statement.
+
+The earlier `Employee_Attrition_AdaBoost_Analytics_avengers.ipynb` is retained for reference to the implementation used during the original project presentation.
+
+## Conclusion
+
+This project explores the application of ensemble learning techniques to employee attrition prediction through data analysis, preprocessing, model development, and comparative performance evaluation.
+
+By maintaining both the original presentation-based implementation and the subsequently revised comprehensive implementation, the repository documents the evolution of the project and the improvements made in accordance with the problem statement and our professor's instructions.
+
+The overall objective is to demonstrate how machine learning and predictive analytics can help organizations better understand employee attrition patterns and develop informed employee retention strategies.
 
 ## Contributors
 
@@ -240,7 +165,3 @@ View the [project presentation](presentation.pdf) for detailed visualizations, m
 - Parthivjit Basak
 - Ritav Paul
 - Rohan Kumar
-
-## Conclusion
-
-This project demonstrates how ensemble learning and HR analytics can help identify patterns associated with employee turnover. The AdaBoost baseline achieves approximately 87% accuracy and 0.85 ROC-AUC, providing a foundation for further model benchmarking and responsible employee retention research.
